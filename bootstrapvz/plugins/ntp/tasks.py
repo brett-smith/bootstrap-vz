@@ -10,7 +10,7 @@ class AddNtpPackage(Task):
 
     @classmethod
     def run(cls, info):
-        info.packages.add('ntp')
+        info.packages.add('ntpsec')
 
 
 class SetNtpServers(Task):

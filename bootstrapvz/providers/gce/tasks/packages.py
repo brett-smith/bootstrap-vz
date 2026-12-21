@@ -20,7 +20,7 @@ class DefaultPackages(Task):
         info.packages.add('kpartx')
         info.packages.add('isc-dhcp-client')
         info.packages.add('lsb-release')
-        info.packages.add('ntp')
+        info.packages.add('ntpsec')
         info.packages.add('parted')
         info.packages.add('python3')
         info.packages.add('openssh-client')

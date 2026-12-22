@@ -54,7 +54,7 @@ def resolve_tasks(taskset, manifest):
     """
     Function setting up tasks to run for this provider
     """
-    from bootstrapvz.common.releases import wheezy, jessie, stable
+    from bootstrapvz.common.releases import wheezy, jessie, stable, trixie
 
     taskset.update(task_groups.get_standard_groups(manifest))
     taskset.update(task_groups.ssh_group)
@@ -138,8 +138,9 @@ def resolve_tasks(taskset, manifest):
     if manifest.provider.get('enhanced_networking', None) == 'simple':
         taskset.update([kernel.AddDKMSPackages,
                         network.InstallEnhancedNetworking,
-                        network.InstallENANetworking,
                         kernel.UpdateInitramfs])
+        if manifest.release < trixie:
+            taskset.add(network.InstallENANetworking)
 
     taskset.update([bootstrapvz.common.tasks.filesystem.Format,
                     volume.Delete,

@@ -128,7 +128,8 @@ Amazon Drivers
 ~~~~~~~~~~~~~~
 
 Define the version for the Amazon Elastic Network
-Adapter (ENA) driver.
+Adapter (ENA) driver. Trixie and newer releases use the ENA driver included in
+the upstream Linux kernel and skip this additional DKMS build.
 Read more about this on the `Amazon Drivers git repo`__.
 
 __ https://github.com/amzn/amzn-drivers
